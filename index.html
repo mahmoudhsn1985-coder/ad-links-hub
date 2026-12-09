@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحميل اللعبة | Ad Links Hub</title>
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 20px; }
+.box { background: white; color: black; padding: 20px; border-radius: 15px; max-width: 400px; margin: auto; }
+img { width: 100%; border-radius: 12px; }
+.btn { display: block; background: #22c55e; color: white; padding: 15px; border-radius: 10px; font-size: 20px; font-weight: bold; text-decoration: none; margin-top: 15px; }
+.ad { background: #f1f5f9; padding: 15px; border-radius: 10px; margin: 15px 0; color: #64748b; }
+</style>
+</head>
+<body>
+
+<h1>🎮 مسيرة نجم</h1>
+<p>لعبة كورة مجانية - ابدأ مسيرتك من الصفر</p>
+
+<div class="box">
+<img src="https://via.placeholder.com/400x200?text=مسيرة+نجم">
+<p>استنى 10 ثواني وبعدين دوس تحميل</p>
+
+<div class="ad">
+  هنا هتحط كود الإعلان بتاعك بعدين
+  <br>AD HERE
+</div>
+
+<h2 id="timer">استنى 10 ثواني...</h2>
+<a id="downloadBtn" class="btn" href="https://play.google.com/store" style="display:none;">⬇️ تحميل اللعبة الآن</a>
+</div>
+
+<script>
+let time = 10;
+let timer = document.getElementById("timer");
+let btn = document.getElementById("downloadBtn");
+let countdown = setInterval(function(){
+  time--;
+  timer.innerHTML = "استنى " + time + " ثواني...";
+  if(time <= 0){
+    clearInterval(countdown);
+    timer.style.display = "none";
+    btn.style.display = "block";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>

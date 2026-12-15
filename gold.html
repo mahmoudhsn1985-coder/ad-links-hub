@@ -1,1 +1,182 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار الذهب اليوم في مصر - تحديث تلقائي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#FFF8E1;color:#222;padding:14px}
+.container{max-width:480px;margin:auto}
+.header{background:linear-gradient(135deg,#FFD700,#FFA000);border-radius:18px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.header h1{font-size:22px;margin-bottom:4px}
+.header p{font-size:13px;color:#5D4037}
+.live{margin-top:10px;display:inline-block;background:#2E7D32;color:#fff;padding:5px 12px;border-radius:20px;font-size:13px}
+.live i{width:8px;height:8px;background:#fff;border-radius:50%;display:inline-block;margin-left:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.update-time{font-size:12px;color:#666;margin:10px 0;text-align:center}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #eee}
+.price-row:last-child{border:none}
+.price-row b{font-size:16px}
+.price{font-size:19px;font-weight:800;color:#B8860B}
+.price small{font-size:12px;color:#888}
+.pound{background:linear-gradient(135deg,#FFF3C4,#FFE082);border:2px solid #FFD700}
+.pound .price{font-size:22px;color:#C62828}
+.calc input,.calc select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;text-align:center}
+.calc button{width:100%;padding:13px;background:#FFA000;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer}
+.result{text-align:center;font-size:20px;font-weight:800;margin-top:12px;color:#2E7D32}
+.ad-box{text-align:center;margin:14px 0}
+.download-box{text-align:center;margin:16px 0}
+#timer{font-size:16px;color:#555;margin-bottom:10px}
+#dlBtn{display:none;background:#25D366;color:#fff;padding:14px 22px;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none}
+.note{font-size:12px;color:#777;text-align:center;line-height:1.7;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>💰 أسعار الذهب اليوم في مصر</h1>
+    <p>تحديث تلقائي من بورصة الدهب في مصر - آي صاغة</p>
+    <div class="live"><i></i> مباشر الآن • تحديث تلقائي</div>
+  </div>
+  <p class="update-time">آخر تحديث: <span id="lastUpdate">جاري جلب السعر...</span></p>
+
+  <div class="card">
+    <div class="price-row"><b>🥇 ذهب عيار 24</b><div class="price"><span id="p24">--</span> <small>جنيه / جرام</small></div></div>
+    <div class="price-row"><b>🥇 ذهب عيار 22</b><div class="price"><span id="p22">--</span> <small>جنيه / جرام</small></div></div>
+    <div class="price-row"><b>🥇 ذهب عيار 21 <span style="color:#d32f2f;font-size:12px">(الأكثر مبيعاً)</span></b><div class="price"><span id="p21">--</span> <small>جنيه / جرام</small></div></div>
+    <div class="price-row"><b>🥇 ذهب عيار 18</b><div class="price"><span id="p18">--</span> <small>جنيه / جرام</small></div></div>
+    <div class="price-row"><b>🥈 الجنيه الذهب (8 جرام عيار 21)</b><div class="price"><span id="pPound">--</span> <small>جنيه</small></div></div>
+  </div>
+
+  <div class="card pound">
+    <h3 style="text-align:center;margin-bottom:6px">🏆 الجنيه الذهب</h3>
+    <div style="text-align:center"><span id="pPound2" style="font-size:28px;font-weight:900;color:#C62828">--</span> <span>جنيه</span></div>
+    <p style="text-align:center;font-size:12px;color:#666">8 جرام × سعر عيار 21</p>
+  </div>
+
+  <div class="card calc">
+    <h3 style="text-align:center">🧮 حاسبة الذهب</h3>
+    <label>الوزن بالجرام</label>
+    <input type="number" id="grams" value="1" min="0.1" step="0.1">
+    <label>العيار</label>
+    <select id="karat">
+      <option value="24">عيار 24</option>
+      <option value="22">عيار 22</option>
+      <option value="21" selected>عيار 21</option>
+      <option value="18">عيار 18</option>
+    </select>
+    <button onclick="calc()">احسب السعر</button>
+    <div class="result" id="calcResult"></div>
+  </div>
+
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {'key' : '60f55e10869eea8b67ed194bcc14f1d8','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/60f55e10869eea8b67ed194bcc14f1d8/invoke.js"></script>
+  </div>
+
+  <div class="download-box">
+    <p id="timer">⏳ انتظر 10 ثواني لتحميل التطبيق...</p>
+    <a id="dlBtn" href="https://www.mediafire.com/file/hfyj270ivpucqm9/com.aistudio.goldprices.egxkmq_1.0.apk/file" target="_blank">📥 تحميل تطبيق أسعار الذهب</a>
+  </div>
+  <p class="note">Sعر البيع من بورصة الدهب في مصر - آي صاغة iSagha و BTC و Goldady.<br>السعر ده هو سعر الصاغة بالظبط، مش السعر العالمي.<br>التطبيق بيحدث السعر كل 5 دقايق لوحده من غير ما تعمل أي حاجة.<br><span id="sourceLine">المصدر: آي صاغة iSagha - بورصة الذهب في مصر</span></p>
+</div>
+
+<script>
+// أسعار احتياطية لو النت فصل - هي الأسعار الأخيرة اللي انت اديتهالي
+let prices = {24:6695,22:6129,21:5860,18:5022};
+function showPrices(){
+  document.getElementById('p24').textContent = Math.round(prices[24]).toLocaleString('ar-EG');
+  document.getElementById('p22').textContent = Math.round(prices[22]).toLocaleString('ar-EG');
+  document.getElementById('p21').textContent = Math.round(prices[21]).toLocaleString('ar-EG');
+  document.getElementById('p18').textContent = Math.round(prices[18]).toLocaleString('ar-EG');
+  let pound = prices['pound'] ? Math.round(prices['pound']) : Math.round(prices[21]*8);
+  document.getElementById('pPound').textContent = pound.toLocaleString('ar-EG');
+  document.getElementById('pPound2').textContent = pound.toLocaleString('ar-EG');
+}
+function calc(){
+  let g = parseFloat(document.getElementById('grams').value) || 0;
+  let k = document.getElementById('karat').value;
+  let total = Math.round(g * prices[k]);
+  document.getElementById('calcResult').textContent = total.toLocaleString('ar-EG') + ' جنيه';
+}
+async function fetchLive(){
+  try{
+    // المصدر الأول: بورصة الدهب في مصر - آي صاغة iSagha + BTC + Goldady عبر Daleelak
+    let r = await fetch('https://getdaleelak.com/api/v1/feed.json');
+    let j = await r.json();
+    let assets = j.assets || [];
+    function getPrice(id){
+      let a = assets.find(x=>x.id===id);
+      if(!a) return null;
+      // نفضل سعر آي صاغة iSagha لأنه سعر الصاغة الرسمي
+      let s = (a.sellers||[]).find(s=>s.seller==='iSagha');
+      if(s && s.sell) return s.sell;
+      if(a.directions && a.directions.sell && a.directions.sell.best) return a.directions.sell.best.value;
+      return null;
+    }
+    let p24 = getPrice('GOLD24K-EGP');
+    let p21 = getPrice('GOLD21K-EGP');
+    let p18 = getPrice('GOLD18K-EGP');
+    let pound = getPrice('GOLDPOUND-EGP');
+    if(p24 && p21 && p18){
+      prices[24]=p24; prices[21]=p21; prices[18]=p18;
+      prices[22]=p24*22/24;
+      if(pound) prices['pound']=pound; else prices['pound']=p21*8;
+      showPricesEgypt(pound);
+      let now = new Date();
+      document.getElementById('lastUpdate').textContent = 'من بورصة الدهب في مصر (آي صاغة) - ' + now.toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'});
+      document.getElementById('sourceLine').textContent = 'المصدر: آي صاغة iSagha - بورصة الذهب في مصر عبر Daleelak';
+      localStorage.setItem('goldPrices', JSON.stringify({prices:prices, time: Date.now()}));
+      return;
+    }
+    throw new Error('no egypt price');
+  }catch(e){
+    // لو مصدر مصر فصل، جرب السعر العالمي كاحتياطي
+    try{
+      let r1 = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+      let j1 = await r1.json();
+      let ounceUSD = j1.items[0].xauPrice;
+      let r2 = await fetch('https://open.er-api.com/v6/latest/USD');
+      let j2 = await r2.json();
+      let usdEGP = j2.rates.EGP;
+      let gram24 = (ounceUSD / 31.1034768) * usdEGP;
+      prices[24]=gram24; prices[22]=gram24*22/24; prices[21]=gram24*21/24; prices[18]=gram24*18/24; prices['pound']=prices[21]*8;
+      showPricesEgypt(null);
+      document.getElementById('lastUpdate').textContent = 'السعر العالمي (احتياطي - مصدر مصر مش شغال دلوقتي)';
+      return;
+    }catch(e2){
+      let saved = localStorage.getItem('goldPrices');
+      if(saved){ prices = JSON.parse(saved).prices; }
+      showPricesEgypt(null);
+      document.getElementById('lastUpdate').textContent = 'آخر سعر متسجل (النت ضعيف)';
+    }
+  }
+}
+function showPricesEgypt(poundVal){
+  document.getElementById('p24').textContent = Math.round(prices[24]).toLocaleString('ar-EG');
+  document.getElementById('p22').textContent = Math.round(prices[22]).toLocaleString('ar-EG');
+  document.getElementById('p21').textContent = Math.round(prices[21]).toLocaleString('ar-EG');
+  document.getElementById('p18').textContent = Math.round(prices[18]).toLocaleString('ar-EG');
+  let pound = poundVal ? Math.round(poundVal) : Math.round(prices[21]*8);
+  document.getElementById('pPound').textContent = pound.toLocaleString('ar-EG');
+  document.getElementById('pPound2').textContent = pound.toLocaleString('ar-EG');
+}
+showPrices();
+fetchLive();
+// تحديث كل 5 دقايق تلقائي
+setInterval(fetchLive, 5*60*1000);
+// تايمر التحميل 10 ثواني
+let s=10;
+let t=setInterval(()=>{
+  s--;
+  if(s<=0){ clearInterval(t); document.getElementById('timer').style.display='none'; document.getElementById('dlBtn').style.display='inline-block'; }
+  else document.getElementById('timer').textContent='⏳ انتظر '+s+' ثواني لتحميل التطبيق...';
+},1000);
+</script>
+</body>
+</html>

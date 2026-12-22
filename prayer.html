@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواقيت الصلاة اليوم في مصر - الأذكار</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#E0F2F1;color:#222;padding:14px}
+.container{max-width:480px;margin:auto}
+.header{background:linear-gradient(135deg,#00695C,#00897B);color:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.header h1{font-size:22px;margin-bottom:4px}
+.header p{font-size:13px;opacity:.9}
+.live{margin-top:10px;display:inline-block;background:#fff;color:#00695C;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.update-time{font-size:12px;color:#666;margin:10px 0;text-align:center}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #eee}
+.row:last-child{border:none}
+.row b{font-size:17px}
+.time{font-size:19px;font-weight:800;color:#00695C}
+.next{background:linear-gradient(135deg,#B2DFDB,#80CBC4);border:2px solid #00695C;text-align:center}
+.next .time{font-size:30px;color:#004D40}
+select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px;text-align:center}
+.zekr{text-align:center;line-height:2;font-size:16px}
+.zekr button{background:#00695C;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin-top:10px}
+.counter{font-size:36px;font-weight:900;color:#00695C}
+.ad-box{text-align:center;margin:14px 0}
+.download-box{text-align:center;margin:16px 0}
+#timer{font-size:16px;color:#555;margin-bottom:10px}
+#dlBtn{display:none;background:#25D366;color:#fff;padding:14px 22px;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none}
+.note{font-size:12px;color:#777;text-align:center;line-height:1.7;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🕌 مواقيت الصلاة اليوم في مصر</h1>
+<p>الصلاة الجاية امتى؟ + أذكار وسبحة</p>
+<div class="live">● تحديث تلقائي كل يوم</div>
+</div>
+<p class="update-time">التاريخ: <span id="date">جاري التحميل...</span></p>
+
+<div class="card">
+<label>اختار محافظتك</label>
+<select id="city" onchange="fetchTimes()">
+<option value="Cairo">القاهرة</option>
+<option value="Luxor" selected>الأقصر</option>
+<option value="Alexandria">الإسكندرية</option>
+<option value="Giza">الجيزة</option>
+<option value="Aswan">أسوان</option>
+<option value="Qena">قنا</option>
+<option value="Sohag">سوهاج</option>
+<option value="Mansoura">المنصورة</option>
+<option value="Tanta">طنطا</option>
+<option value="Ismailia">الإسماعيلية</option>
+</select>
+</div>
+
+<div class="card next">
+<h3>⏰ الصلاة الجاية</h3>
+<div style="font-size:20px;font-weight:800" id="nextName">--</div>
+<div class="time" id="nextTime">--:--</div>
+<div id="countdown" style="color:#555"></div>
+</div>
+
+<div class="card">
+<div class="row"><b>🌅 الفجر</b><div class="time" id="Fajr">--:--</div></div>
+<div class="row"><b>☀️ الشروق</b><div class="time" id="Sunrise">--:--</div></div>
+<div class="row"><b>🕛 الظهر</b><div class="time" id="Dhuhr">--:--</div></div>
+<div class="row"><b>🕒 العصر</b><div class="time" id="Asr">--:--</div></div>
+<div class="row"><b>🌇 المغرب</b><div class="time" id="Maghrib">--:--</div></div>
+<div class="row"><b>🌙 العشاء</b><div class="time" id="Isha">--:--</div></div>
+</div>
+
+<div class="card zekr">
+<h3>📿 سبحة إلكترونية</h3>
+<p id="zekrText">سبحان الله</p>
+<div class="counter" id="count">0</div>
+<button onclick="tasbeeh()">سبّح</button>
+<button onclick="resetCount()" style="background:#888">تصفير</button>
+<div style="margin-top:10px">
+<button onclick="setZekr('سبحان الله')" style="background:#00897B">سبحان الله</button>
+<button onclick="setZekr('الحمد لله')" style="background:#00897B">الحمد لله</button>
+<button onclick="setZekr('الله أكبر')" style="background:#00897B">الله أكبر</button>
+</div>
+</div>
+
+<div class="card zekr">
+<h3>🤲 ذكر اليوم</h3>
+<p>أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه</p>
+</div>
+
+<div class="ad-box">
+<script type="text/javascript">
+atOptions = {'key' : '60f55e10869eea8b67ed194bcc14f1d8','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/60f55e10869eea8b67ed194bcc14f1d8/invoke.js"></script>
+</div>
+
+<div class="download-box">
+<p id="timer">⏳ انتظر 10 ثواني لتحميل التطبيق...</p>
+<a id="dlBtn" href="#" target="_blank">📥 تحميل تطبيق مواقيت الصلاة</a>
+</div>
+<p class="note">المواقيت حسب الهيئة المصرية العامة للمساحة.<br>التطبيق بيحدث المواقيت تلقائي كل يوم.</p>
+</div>
+<script>
+let timings={};
+function to12(t){
+let [h,m]=t.split(':').map(Number);
+let suffix=h>=12?'م':'ص';
+let h12=h%12||12;
+return h12+':'+String(m).padStart(2,'0')+' '+suffix;
+}
+async function fetchTimes(){
+let city=document.getElementById('city').value;
+try{
+let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+city+'&country=Egypt&method=5');
+let j=await r.json();
+timings=j.data.timings;
+document.getElementById('date').textContent=j.data.date.readable+' - '+j.data.date.hijri.date+' هجري';
+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{
+document.getElementById(k).textContent=to12(timings[k]);
+});
+updateNext();
+}catch(e){
+document.getElementById('date').textContent='مش قادر أجيب المواقيت، شوف النت';
+}
+}
+function updateNext(){
+let now=new Date();
+let prayers=[['الفجر','Fajr'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];
+for(let [name,key] of prayers){
+let [h,m]=timings[key].split(':').map(Number);
+let t=new Date();t.setHours(h,m,0,0);
+if(t>now){
+document.getElementById('nextName').textContent=name;
+document.getElementById('nextTime').textContent=to12(timings[key]);
+let diff=Math.floor((t-now)/60000);
+document.getElementById('countdown').textContent='باقي '+Math.floor(diff/60)+' ساعة و '+(diff%60)+' دقيقة';
+return;
+}
+}
+document.getElementById('nextName').textContent='الفجر (بكرة)';
+document.getElementById('nextTime').textContent=to12(timings['Fajr']);
+document.getElementById('countdown').textContent='';
+}
+let c=0;
+function tasbeeh(){c++;document.getElementById('count').textContent=c;if(navigator.vibrate)navigator.vibrate(30);}
+function resetCount(){c=0;document.getElementById('count').textContent=0;}
+function setZekr(t){document.getElementById('zekrText').textContent=t;resetCount();}
+fetchTimes();setInterval(updateNext,60000);
+let s=10;let t=setInterval(()=>{s--;if(s<=0){clearInterval(t);document.getElementById('timer').style.display='none';document.getElementById('dlBtn').style.display='inline-block';}else document.getElementById('timer').textContent='⏳ انتظر '+s+' ثواني لتحميل التطبيق...';},1000);
+</script>
+</body>
+</html>

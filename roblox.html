@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball - إي فوتبول - تحميل مجاني</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#111827;color:#fff;padding:16px;text-align:center}
+.box{max-width:480px;margin:auto;background:#1F2937;border-radius:20px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.icon{font-size:72px;margin:10px 0}
+h1{font-size:24px;margin:10px 0}
+p{color:#D1D5DB;line-height:1.8;font-size:15px}
+.ad{margin:16px 0}
+#timer{color:#FBBF24;font-size:16px;margin:14px 0}
+#dl{display:none;background:#25D366;color:#fff;padding:15px 26px;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none}
+.features{text-align:right;background:#111827;border-radius:12px;padding:14px;margin:14px 0;line-height:2}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="icon">⚽</div>
+<h1>eFootball - إي فوتبول</h1>
+<p>لعبة الكورة رقم 1، العب بالأهلي والزمالك وريال مدريد، واعمل فريقك واكسب كل الماتشات أونلاين.</p>
+<div class="features">
+✅ تحميل مجاني من جوجل بلاي<br>
+✅ تشتغل على أغلب الموبايلات<br>
+✅ تحديثات جديدة كل فترة<br>
+✅ العب مع صحابك أونلاين
+</div>
+<div class="ad">
+<script type="text/javascript">
+atOptions = {'key' : '60f55e10869eea8b67ed194bcc14f1d8','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/60f55e10869eea8b67ed194bcc14f1d8/invoke.js"></script>
+</div>
+<p id="timer">⏳ انتظر 10 ثواني لتحميل اللعبة...</p>
+<a id="dl" href="https://play.google.com/store/apps/details?id=jp.konami.pesam" target="_blank">📥 تحميل اللعبة الآن</a>
+</div>
+<script>
+let s=10;
+let t=setInterval(()=>{s--; if(s<=0){clearInterval(t);document.getElementById('timer').style.display='none';document.getElementById('dl').style.display='inline-block';} else document.getElementById('timer').textContent='⏳ انتظر '+s+' ثواني لتحميل اللعبة...';},1000);
+</script>
+</body>
+</html>
